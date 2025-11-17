@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+  <style>
+
+    :root {
+
+      --color-primary: #4285F4;
+
+      --color-surface-alt: #F8F9FA;
+
+      --color-text: #202124;
+
+      --font-family-display: Arial, sans-serif;
+
+      --font-family-content: Arial, sans-serif;
+
+    }
+
+    body {
+
+      font-family: var(--font-family-content);
+
+      color: var(--color-text);
+
+      width: 960px;
+
+      height: 540px;
+
+      margin: 0;
+
+      padding: 48px;
+
+      box-sizing: border-box;
+
+    }
+
+    h1, h2, h3 {
+
+      font-family: var(--font-family-display);
+
+      font-weight: 600;
+
+      margin: 0 0 24px 0;
+
+    }
+
+    p, ul { margin: 0 0 12px 0; line-height: 1.5; }
+
+    ul { padding-left: 24px; }
+
+    li { margin-bottom: 8px; }
+
+  </style>
+
+</head>
+
+<body>
+
+  <h2 style="color: var(--color-primary); font-size: 48px; margin-bottom: 28px;">Iterative Solution</h2>
+
+  
+
+  <div style="display: flex; gap: 32px;">
+
+    <div style="flex: 1;">
+
+      <div style="margin-bottom: 28px;">
+
+        <h3 style="font-size: 24px; margin-bottom: 16px;">The Power Method</h3>
+
+        <p style="font-size: 20px; margin-bottom: 20px;">Start with an initial guess and iterate:</p>
+
+        <p style="font-size: 32px; text-align: center; margin-bottom: 24px; font-family: 'Courier New', monospace;"><b>r<sup>(k+1)</sup> = G · r<sup>(k)</sup></b></p>
+
+      </div>
+
+      
+
+      <div style="background: var(--color-surface-alt); padding: 20px; border-radius: 8px;">
+
+        <h3 style="font-size: 22px; margin-bottom: 12px;">Initial Vector r<sup>(0)</sup></h3>
+
+        <p style="font-size: 18px; margin-bottom: 12px;">Start with equal probability for all pages:</p>
+
+        <p style="font-size: 19px; font-family: 'Courier New', monospace; margin-bottom: 8px;">r<sup>(0)</sup> = [1/6, 1/6, 1/6, 1/6, 1/6, 1/6]<sup>T</sup></p>
+
+        <p style="font-size: 19px; font-family: 'Courier New', monospace;">≈ [0.167, 0.167, 0.167, 0.167, 0.167, 0.167]<sup>T</sup></p>
+
+      </div>
+
+    </div>
+
+    
+
+    <div style="flex: 1;">
+
+      <h3 style="font-size: 24px; margin-bottom: 16px;">Why This Works</h3>
+
+      <ul style="font-size: 18px; line-height: 1.8;">
+
+        <li>G is a stochastic matrix (columns sum to 1)</li>
+
+        <li>G has eigenvalue λ = 1</li>
+
+        <li>The corresponding eigenvector is the PageRank</li>
+
+        <li>The power method converges to this eigenvector</li>
+
+      </ul>
+
+      
+
+      <div style="background: #E8F0FE; padding: 20px; border-radius: 8px; margin-top: 24px; border-left: 4px solid var(--color-primary);">
+
+        <p style="font-size: 18px;"><b>Convergence:</b> Typically reaches stability in 20-50 iterations for real web graphs</p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</body>
+
+</html>
+

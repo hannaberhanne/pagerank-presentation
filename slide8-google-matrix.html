@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+  <style>
+
+    :root {
+
+      --color-primary: #4285F4;
+
+      --color-surface-alt: #F8F9FA;
+
+      --color-text: #202124;
+
+      --font-family-display: Arial, sans-serif;
+
+      --font-family-content: Arial, sans-serif;
+
+    }
+
+    body {
+
+      font-family: var(--font-family-content);
+
+      color: var(--color-text);
+
+      width: 960px;
+
+      height: 540px;
+
+      margin: 0;
+
+      padding: 48px;
+
+      box-sizing: border-box;
+
+    }
+
+    h1, h2, h3 {
+
+      font-family: var(--font-family-display);
+
+      font-weight: 600;
+
+      margin: 0 0 24px 0;
+
+    }
+
+    p { margin: 0 0 12px 0; line-height: 1.4; }
+
+    .equation {
+
+      background: var(--color-surface-alt);
+
+      padding: 20px;
+
+      border-radius: 8px;
+
+      border-left: 4px solid var(--color-primary);
+
+      margin: 16px 0;
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <h2 style="color: var(--color-primary); font-size: 48px; margin-bottom: 28px;">Creating the Google Matrix</h2>
+
+  
+
+  <div style="margin-bottom: 20px;">
+
+    <p style="font-size: 20px;">Apply the damping factor <b>d = 0.85</b> to create the Google Matrix <b>G</b>:</p>
+
+  </div>
+
+  
+
+  <div class="equation">
+
+    <p style="font-size: 28px; text-align: center; margin-bottom: 16px; font-family: 'Courier New', monospace;"><b>G = 0.85M + 0.025e·e<sup>T</sup></b></p>
+
+    <p style="font-size: 18px; text-align: center;">Where e·e<sup>T</sup> is a 6×6 matrix of all ones, so (1-d)/n = 0.15/6 ≈ 0.025</p>
+
+  </div>
+
+  
+
+  <div style="margin-top: 28px;">
+
+    <p style="font-size: 18px; margin-bottom: 12px;"><b>This means:</b> Each entry in G is 0.85 times the M entry, plus 0.025</p>
+
+    <p style="font-size: 18px; margin-bottom: 10px;">Example: G<sub>CA</sub> = 0.85(1) + 0.025 = 0.875</p>
+
+    <p style="font-size: 18px; margin-bottom: 10px;">Example: G<sub>DC</sub> = 0.85(0.5) + 0.025 = 0.45</p>
+
+    <p style="font-size: 18px;">Example: G<sub>AB</sub> = 0.85(0) + 0.025 = 0.025</p>
+
+  </div>
+
+  
+
+  <div style="background: #E8F0FE; padding: 16px; border-radius: 8px; border-left: 4px solid var(--color-primary); margin-top: 24px;">
+
+    <p style="font-size: 18px;"><b>Key property:</b> Every column of G sums to 1, making it a valid stochastic matrix!</p>
+
+  </div>
+
+</body>
+
+</html>
+

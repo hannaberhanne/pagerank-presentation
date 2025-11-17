@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+  <style>
+
+    :root {
+
+      --color-primary: #4285F4;
+
+      --color-secondary: #34A853;
+
+      --color-surface-alt: #F8F9FA;
+
+      --color-text: #202124;
+
+      --color-border: #DADCE0;
+
+      --font-family-display: Arial, sans-serif;
+
+      --font-family-content: Arial, sans-serif;
+
+    }
+
+    body {
+
+      font-family: var(--font-family-content);
+
+      color: var(--color-text);
+
+      width: 960px;
+
+      height: 540px;
+
+      margin: 0;
+
+      padding: 48px;
+
+      box-sizing: border-box;
+
+    }
+
+    h1, h2, h3 {
+
+      font-family: var(--font-family-display);
+
+      font-weight: 600;
+
+      margin: 0 0 24px 0;
+
+    }
+
+    p { margin: 0 0 12px 0; line-height: 1.4; }
+
+  </style>
+
+</head>
+
+<body>
+
+  <h2 style="color: var(--color-primary); font-size: 48px; margin-bottom: 28px;">Computation Results</h2>
+
+  
+
+  <div style="display: flex; gap: 32px; height: calc(100% - 100px);">
+
+    <div style="flex: 1;">
+
+      <h3 style="font-size: 24px; margin-bottom: 16px;">After 20 Iterations</h3>
+
+      <div class="placeholder" style="width: 100%; height: calc(100% - 50px); background: var(--color-surface-alt); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: var(--color-text); font-size: 18px;">Convergence Chart Placeholder</div>
+
+    </div>
+
+    
+
+    <div style="flex: 1;">
+
+      <div style="background: var(--color-surface-alt); padding: 20px; border-radius: 8px; margin-bottom: 20px;">
+
+        <h3 style="font-size: 24px; margin-bottom: 16px;">Final PageRank</h3>
+
+        <table style="width: 100%; font-size: 18px; font-family: 'Courier New', monospace;">
+
+          <tr style="background: #E8F0FE;">
+
+            <td style="padding: 10px; font-weight: bold;">Page</td>
+
+            <td style="padding: 10px; text-align: right; font-weight: bold;">Rank</td>
+
+          </tr>
+
+          <tr>
+
+            <td style="padding: 8px; border-top: 1px solid var(--color-border);">F</td>
+
+            <td style="padding: 8px; text-align: right; border-top: 1px solid var(--color-border); color: var(--color-secondary); font-weight: bold;">0.369</td>
+
+          </tr>
+
+          <tr>
+
+            <td style="padding: 8px; border-top: 1px solid var(--color-border);">C</td>
+
+            <td style="padding: 8px; text-align: right; border-top: 1px solid var(--color-border);">0.285</td>
+
+          </tr>
+
+          <tr>
+
+            <td style="padding: 8px; border-top: 1px solid var(--color-border);">E</td>
+
+            <td style="padding: 8px; text-align: right; border-top: 1px solid var(--color-border);">0.134</td>
+
+          </tr>
+
+          <tr>
+
+            <td style="padding: 8px; border-top: 1px solid var(--color-border);">D</td>
+
+            <td style="padding: 8px; text-align: right; border-top: 1px solid var(--color-border);">0.107</td>
+
+          </tr>
+
+          <tr>
+
+            <td style="padding: 8px; border-top: 1px solid var(--color-border);">A</td>
+
+            <td style="padding: 8px; text-align: right; border-top: 1px solid var(--color-border);">0.053</td>
+
+          </tr>
+
+          <tr>
+
+            <td style="padding: 8px; border-top: 1px solid var(--color-border);">B</td>
+
+            <td style="padding: 8px; text-align: right; border-top: 1px solid var(--color-border);">0.053</td>
+
+          </tr>
+
+        </table>
+
+      </div>
+
+      
+
+      <div style="background: #E8F0FE; padding: 16px; border-radius: 8px; border-left: 4px solid var(--color-primary);">
+
+        <p style="font-size: 15px;"><b>Page F has the highest rank!</b> It receives links from C, D, and E.</p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</body>
+
+</html>
+

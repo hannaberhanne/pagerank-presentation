@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+  <style>
+
+    :root {
+
+      --color-primary: #4285F4;
+
+      --color-accent: #EA4335;
+
+      --color-surface-alt: #F8F9FA;
+
+      --color-text: #202124;
+
+      --font-family-display: Arial, sans-serif;
+
+      --font-family-content: Arial, sans-serif;
+
+    }
+
+    body {
+
+      font-family: var(--font-family-content);
+
+      color: var(--color-text);
+
+      width: 960px;
+
+      height: 540px;
+
+      margin: 0;
+
+      padding: 48px;
+
+      box-sizing: border-box;
+
+    }
+
+    h1, h2, h3 {
+
+      font-family: var(--font-family-display);
+
+      font-weight: 600;
+
+      margin: 0 0 24px 0;
+
+    }
+
+    p, ul { margin: 0 0 16px 0; line-height: 1.6; }
+
+    ul { padding-left: 24px; }
+
+    li { margin-bottom: 12px; }
+
+  </style>
+
+</head>
+
+<body>
+
+  <h2 style="color: var(--color-primary); font-size: 48px; margin-bottom: 32px;">What is PageRank?</h2>
+
+  
+
+  <div style="margin-bottom: 28px;">
+
+    <p style="font-size: 24px;"><b>PageRank is a way to score webpages based on the link structure of the web.</b></p>
+
+  </div>
+
+  
+
+  <div style="margin-bottom: 28px;">
+
+    <h3 style="font-size: 24px; margin-bottom: 16px;">Core Principles</h3>
+
+    <ul style="font-size: 20px; line-height: 1.8;">
+
+      <li>Links from other pages are "votes" of importance</li>
+
+      <li>Not all votes are equal – votes from important pages count more</li>
+
+      <li>A page that links to many others gives less "voting power" to each</li>
+
+    </ul>
+
+  </div>
+
+  
+
+  <div style="background: var(--color-surface-alt); padding: 24px; border-radius: 8px; border-left: 4px solid var(--color-accent);">
+
+    <h3 style="font-size: 24px; margin-bottom: 16px;">Applications Beyond Google</h3>
+
+    <p style="font-size: 18px;">Social network analysis, scientific citation rankings, recommendation systems, fraud detection</p>
+
+  </div>
+
+</body>
+
+</html>
+

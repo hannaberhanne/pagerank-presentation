@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+  <style>
+
+    :root {
+
+      --color-primary: #4285F4;
+
+      --color-surface-alt: #F8F9FA;
+
+      --color-text: #202124;
+
+      --font-family-display: Arial, sans-serif;
+
+      --font-family-content: Arial, sans-serif;
+
+    }
+
+    body {
+
+      font-family: var(--font-family-content);
+
+      color: var(--color-text);
+
+      width: 960px;
+
+      height: 540px;
+
+      margin: 0;
+
+      padding: 48px;
+
+      box-sizing: border-box;
+
+    }
+
+    h1, h2, h3 {
+
+      font-family: var(--font-family-display);
+
+      font-weight: 600;
+
+      margin: 0 0 24px 0;
+
+    }
+
+    p { margin: 0 0 16px 0; line-height: 1.4; }
+
+    .equation {
+
+      background: var(--color-surface-alt);
+
+      padding: 20px;
+
+      border-radius: 8px;
+
+      border-left: 4px solid var(--color-primary);
+
+      margin: 20px 0;
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <h2 style="color: var(--color-primary); font-size: 48px; margin-bottom: 32px;">The Mathematics: Markov Chains</h2>
+
+  
+
+  <div style="margin-bottom: 24px;">
+
+    <h3 style="font-size: 24px; margin-bottom: 16px;">The Random Surfer Model</h3>
+
+    <p style="font-size: 20px;">Imagine a web surfer clicking links randomly. Where will they spend most of their time?</p>
+
+  </div>
+
+  
+
+  <div class="equation">
+
+    <p style="font-size: 18px; margin-bottom: 12px;"><b>Transition Matrix M:</b></p>
+
+    <p style="font-size: 18px; margin-bottom: 12px;">M<sub>ij</sub> = probability of moving from page j to page i</p>
+
+    <p style="font-size: 18px; margin-top: 20px;">If page j has n<sub>j</sub> outgoing links:</p>
+
+    <p style="font-size: 28px; text-align: center; margin-top: 12px; font-family: 'Courier New', monospace;">M<sub>ij</sub> = 1/n<sub>j</sub></p>
+
+  </div>
+
+  
+
+  <div style="margin-top: 32px;">
+
+    <h3 style="font-size: 24px; margin-bottom: 16px;">Finding the Steady State</h3>
+
+    <p style="font-size: 20px; margin-bottom: 12px;">The PageRank vector <b>r</b> is the eigenvector of M with eigenvalue 1:</p>
+
+    <p style="font-size: 36px; text-align: center; margin-top: 20px; font-family: 'Courier New', monospace;"><b>Mr = r</b></p>
+
+  </div>
+
+</body>
+
+</html>
+

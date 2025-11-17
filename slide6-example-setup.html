@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+  <style>
+
+    :root {
+
+      --color-primary: #4285F4;
+
+      --color-warning: #FBBC04;
+
+      --color-text: #202124;
+
+      --font-family-display: Arial, sans-serif;
+
+      --font-family-content: Arial, sans-serif;
+
+    }
+
+    body {
+
+      font-family: var(--font-family-content);
+
+      color: var(--color-text);
+
+      width: 960px;
+
+      height: 540px;
+
+      margin: 0;
+
+      padding: 48px;
+
+      box-sizing: border-box;
+
+    }
+
+    h1, h2, h3 {
+
+      font-family: var(--font-family-display);
+
+      font-weight: 600;
+
+      margin: 0 0 24px 0;
+
+    }
+
+    p, ul { margin: 0 0 12px 0; line-height: 1.4; }
+
+    ul { padding-left: 24px; }
+
+    li { margin-bottom: 8px; }
+
+  </style>
+
+</head>
+
+<body>
+
+  <h2 style="color: var(--color-primary); font-size: 48px; margin-bottom: 28px;">Worked Example: Network Setup</h2>
+
+  
+
+  <div style="display: flex; gap: 32px;">
+
+    <div style="flex: 1;">
+
+      <h3 style="font-size: 24px; margin-bottom: 16px;">A Simple 6-Page Network</h3>
+
+      <svg width="420" height="360" viewBox="0 0 450 380">
+
+        <defs>
+
+          <marker id="arrowhead" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+
+            <polygon points="0 0, 10 3, 0 6" fill="#5F6368" />
+
+          </marker>
+
+        </defs>
+
+        
+
+        <!-- Arrows -->
+
+        <path d="M 75 80 L 75 160" stroke="#5F6368" stroke-width="2" fill="none" marker-end="url(#arrowhead)" />
+
+        <path d="M 375 80 L 375 160" stroke="#5F6368" stroke-width="2" fill="none" marker-end="url(#arrowhead)" />
+
+        <path d="M 100 200 L 170 200" stroke="#5F6368" stroke-width="2" fill="none" marker-end="url(#arrowhead)" />
+
+        <path d="M 280 200 L 350 200" stroke="#5F6368" stroke-width="2" fill="none" marker-end="url(#arrowhead)" />
+
+        <path d="M 100 320 L 170 320" stroke="#5F6368" stroke-width="2" fill="none" marker-end="url(#arrowhead)" />
+
+        <path d="M 280 320 L 350 320" stroke="#5F6368" stroke-width="2" fill="none" marker-end="url(#arrowhead)" />
+
+        <path d="M 120 220 L 180 280" stroke="#5F6368" stroke-width="2" fill="none" marker-end="url(#arrowhead)" />
+
+        <path d="M 270 220 L 330 280" stroke="#5F6368" stroke-width="2" fill="none" marker-end="url(#arrowhead)" />
+
+        <path d="M 220 180 L 220 280" stroke="#5F6368" stroke-width="2" fill="none" marker-end="url(#arrowhead)" />
+
+        
+
+        <!-- Nodes -->
+
+        <circle cx="75" cy="50" r="30" fill="#4285F4" stroke="white" stroke-width="3"/>
+
+        <text x="75" y="60" text-anchor="middle" fill="white" font-size="24" font-weight="bold">A</text>
+
+        
+
+        <circle cx="375" cy="50" r="30" fill="#4285F4" stroke="white" stroke-width="3"/>
+
+        <text x="375" y="60" text-anchor="middle" fill="white" font-size="24" font-weight="bold">B</text>
+
+        
+
+        <circle cx="75" cy="200" r="30" fill="#4285F4" stroke="white" stroke-width="3"/>
+
+        <text x="75" y="210" text-anchor="middle" fill="white" font-size="24" font-weight="bold">C</text>
+
+        
+
+        <circle cx="225" cy="200" r="30" fill="#4285F4" stroke="white" stroke-width="3"/>
+
+        <text x="225" y="210" text-anchor="middle" fill="white" font-size="24" font-weight="bold">D</text>
+
+        
+
+        <circle cx="375" cy="200" r="30" fill="#4285F4" stroke="white" stroke-width="3"/>
+
+        <text x="375" y="210" text-anchor="middle" fill="white" font-size="24" font-weight="bold">E</text>
+
+        
+
+        <circle cx="225" cy="320" r="30" fill="#4285F4" stroke="white" stroke-width="3"/>
+
+        <text x="225" y="330" text-anchor="middle" fill="white" font-size="24" font-weight="bold">F</text>
+
+      </svg>
+
+    </div>
+
+    
+
+    <div style="flex: 1;">
+
+      <h3 style="font-size: 24px; margin-bottom: 12px;">Link Structure</h3>
+
+      <ul style="font-size: 18px; line-height: 1.8;">
+
+        <li>A → C</li>
+
+        <li>B → E</li>
+
+        <li>C → D, F</li>
+
+        <li>D → F</li>
+
+        <li>E → F</li>
+
+        <li>F → (no outlinks)</li>
+
+      </ul>
+
+      
+
+      <div style="background: #FFF3CD; padding: 16px; border-radius: 8px; border-left: 4px solid #FBBC04; margin-top: 24px;">
+
+        <p style="font-size: 15px;"><b>Note:</b> Page F is a "sink" (no outgoing links). We'll handle this with the damping factor.</p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</body>
+
+</html>
+
