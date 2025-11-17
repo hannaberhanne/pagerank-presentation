@@ -25,23 +25,49 @@ async function convertHtmlToSlide(htmlFile, pptx, presenterNotes = null) {
   await page.setViewportSize({ width: 960, height: 540 });
   
   // Load the HTML content
-  await page.setContent(htmlContent, { waitUntil: 'networkidle' });
+  await page.setContent(htmlContent, { waitUntil: 'domcontentloaded' });
   
-  // Wait for styles to be applied
-  await page.waitForTimeout(500);
+  // Wait for body to be visible and content to render
+  await page.waitForSelector('body', { state: 'visible' });
+  
+  // Wait for any styles/fonts to load
+  await page.waitForTimeout(1000);
+  
+  // Ensure the page is fully rendered
+  await page.evaluate(() => {
+    return new Promise((resolve) => {
+      if (document.readyState === 'complete') {
+        resolve();
+      } else {
+        window.addEventListener('load', resolve);
+      }
+    });
+  });
   
   // Take a screenshot of the rendered HTML
-  const screenshot = await page.screenshot({ type: 'png' });
+  const screenshot = await page.screenshot({ 
+    type: 'png',
+    fullPage: false,
+    clip: { x: 0, y: 0, width: 960, height: 540 }
+  });
   
   // Close page (but keep browser open)
   await page.close();
+  
+  // Save screenshot to temp file (PptxGenJS works better with file paths)
+  const tempFile = `temp-${Date.now()}-${Math.random().toString(36).substr(2, 9)}.png`;
+  fs.writeFileSync(tempFile, screenshot);
+  
+  // Track temp files for cleanup later
+  if (!global.tempFiles) global.tempFiles = [];
+  global.tempFiles.push(tempFile);
   
   // Add slide with the screenshot as background
   const slide = pptx.addSlide();
   
   // Add the screenshot as an image covering the entire slide
   slide.addImage({
-    data: screenshot,
+    path: tempFile,
     x: 0,
     y: 0,
     w: 10,
@@ -140,17 +166,39 @@ async function createPresentation() {
   const browserInstance = await getBrowser();
   const page = await browserInstance.newPage();
   await page.setViewportSize({ width: 960, height: 540 });
-  await page.setContent(htmlContent, { waitUntil: 'networkidle' });
-  await page.waitForTimeout(500);
+  await page.setContent(htmlContent, { waitUntil: 'domcontentloaded' });
+  await page.waitForSelector('body', { state: 'visible' });
+  await page.waitForTimeout(1000);
+  await page.evaluate(() => {
+    return new Promise((resolve) => {
+      if (document.readyState === 'complete') {
+        resolve();
+      } else {
+        window.addEventListener('load', resolve);
+      }
+    });
+  });
   
   // Take screenshot of just the right side (table area)
   // We'll position it on the right side of the slide
-  const screenshot = await page.screenshot({ type: 'png' });
+  const screenshot = await page.screenshot({ 
+    type: 'png',
+    fullPage: false,
+    clip: { x: 0, y: 0, width: 960, height: 540 }
+  });
   await page.close();
+  
+  // Save screenshot to temp file
+  const tempFile10 = `temp-${Date.now()}-${Math.random().toString(36).substr(2, 9)}.png`;
+  fs.writeFileSync(tempFile10, screenshot);
+  
+  // Track temp files for cleanup later
+  if (!global.tempFiles) global.tempFiles = [];
+  global.tempFiles.push(tempFile10);
   
   // Add the screenshot on the right side
   slide10.addImage({
-    data: screenshot,
+    path: tempFile10,
     x: 5.5,
     y: 0,
     w: 4.5,
@@ -242,6 +290,20 @@ async function createPresentation() {
   const outputFile = 'PageRank-Presentation.pptx';
   await pptx.writeFile({ fileName: outputFile });
   console.log(`✅ Presentation created: ${outputFile}`);
+  
+  // Clean up temp files AFTER the presentation is written
+  if (global.tempFiles) {
+    global.tempFiles.forEach(f => {
+      try {
+        if (fs.existsSync(f)) {
+          fs.unlinkSync(f);
+        }
+      } catch (e) {
+        // Ignore cleanup errors
+      }
+    });
+    global.tempFiles = [];
+  }
 }
 
 createPresentation().catch(async (error) => {
