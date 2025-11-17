@@ -4,6 +4,11 @@ node_modules/
 # Generated presentation
 *.pptx
 
+# Temp files
+temp-*.png
+test-*.png
+test-*.js
+
 # OS files
 .DS_Store
 Thumbs.db
